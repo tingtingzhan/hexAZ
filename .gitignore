@@ -1,4 +1,5 @@
 .DS_Store
+vignettes/*/
 
 # History files
 .Rhistory

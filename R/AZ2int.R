@@ -10,13 +10,13 @@
 #'  
 #' @returns 
 #' 
-#' The function [Excel2int()] returns an \link[base]{integer} \link[base]{vector}.
+#' The function [AZ2int()] returns an \link[base]{integer} \link[base]{vector}.
 #' 
 #' @export
-Excel2int <- \(x) {
+AZ2int <- \(x) {
   xok <- !is.na(x)
   z <- x |>
-    Excel2C() |>
+    AZ2C() |>
     strtoi(base = 26L)
   if (any(is.na(z[xok]) | z[xok] < 0)) stop('should not happen')
   return(z)

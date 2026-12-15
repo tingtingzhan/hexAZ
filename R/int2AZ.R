@@ -8,10 +8,10 @@
 #'  
 #' @returns 
 #' 
-#' The function [int2Excel()] returns a \link[base]{character} \link[base]{vector}.
+#' The function [int2AZ()] returns a \link[base]{character} \link[base]{vector}.
 #' 
 #' @export
-int2Excel <- \(x) {
+int2AZ <- \(x) {
   xok <- !is.na(x)
   x_ <- x[xok]
   ret <- rep(NA_character_, times = length(x))

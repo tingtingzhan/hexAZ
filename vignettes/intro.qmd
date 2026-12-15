@@ -23,7 +23,7 @@ vignette: >
 
 # Introduction
 
-This vignette of package **`hexExcel`** ([Github](https://github.com/tingtingzhan/hexExcel), [RPubs](https://rpubs.com/tingtingzhan/hexExcel)) documents ...
+This vignette of package **`hexA2Z`** ([Github](https://github.com/tingtingzhan/hexA2Z)) documents ...
 
 ## Prerequisite
 
@@ -32,7 +32,7 @@ New features are first implemented on [Github](https://github.com/tingtingzhan/T
 ```{r}
 #| warning: false
 #| eval: false
-remotes::install_github('tingtingzhan/hexExcel')
+remotes::install_github('tingtingzhan/hexA2Z')
 ```
 
 ## Note to Users
@@ -40,7 +40,7 @@ remotes::install_github('tingtingzhan/hexExcel')
 Examples in this vignette require that the `search` path has
 
 ```{r}
-library(hexExcel)
+library(hexA2Z)
 ```
 
 ```{r}
@@ -54,7 +54,7 @@ Convert between decimal `integer`, C-style hexavigesimal `0-9, A-P`, and Excel-s
 
 ```{r}
 int = c(NA_integer_, 1L, 9L, 10L, 25L, 26L, 27L, 51L, 52L, 676L, 702L, 703L)
-hex_Excel = int |> int2Excel()
+hex_Excel = int |> int2AZ()
 ```
 
 ```{r}
@@ -63,7 +63,7 @@ hex_Excel = int |> int2Excel()
 #| results: asis
 c(
   'Hexavigesimal, Excel-Style', hex_Excel |> sprintf(fmt = '`%s`'),
-  'Hexavigesimal, C-Style', hex_Excel |> Excel2C() |> toupper() |> sprintf(fmt = '`%s`')
+  'Hexavigesimal, C-Style', hex_Excel |> AZ2C() |> toupper() |> sprintf(fmt = '`%s`')
 ) |>
   matrix(ncol = 2L, dimnames = list(c('Decimal `integer` to Hexavigesimal', as.character(int)), NULL)) |>
   t.default() |>
@@ -71,34 +71,34 @@ c(
   knitr::kable() 
 ```
 
-## `Excel2C()`
+## `AZ2C()`
 
-Function `Excel2C()` converts Excel-style hexavigesimal `A-Z` to C-style hexavigesimal `0-9, A-P`.
-
-```{r}
-hex_Excel |>
-  Excel2C()
-```
-
-## `Excel2int()`
-
-Function `Excel2int()` converts Excel-style hexavigesimal `A-Z` to decimal `integer`, using function `Excel2C()` and `base::strtoi()`.
+Function `AZ2C()` converts Excel-style hexavigesimal `A-Z` to C-style hexavigesimal `0-9, A-P`.
 
 ```{r}
 hex_Excel |>
-  Excel2int()
+  AZ2C()
 ```
 
-## `int2Excel()`
+## `AZ2int()`
 
-Function `int2Excel()` converts decimal `integer` to Excel-style hexavigesimal `A-Z`.
+Function `AZ2int()` converts Excel-style hexavigesimal `A-Z` to decimal `integer`, using function `AZ2C()` and `base::strtoi()`.
+
+```{r}
+hex_Excel |>
+  AZ2int()
+```
+
+## `int2AZ()`
+
+Function `int2AZ()` converts decimal `integer` to Excel-style hexavigesimal `A-Z`.
 
 ```{r}
 int |> 
-  int2Excel()
+  int2AZ()
 ```
 
-Function `int2Excel()` works very differently from R's solution to hexadecimal and decimal conversions. Function `base::as.hexmode()` returns an object of `typeof` `integer`. Then, function `base::format.hexmode()`, i.e., the workhorse of function `base::print.hexmode()`, relies on the function `base::sprintf(fmt = '%x', .)` (hexadecimal format option).
+Function `int2AZ()` works very differently from R's solution to hexadecimal and decimal conversions. Function `base::as.hexmode()` returns an object of `typeof` `integer`. Then, function `base::format.hexmode()`, i.e., the workhorse of function `base::print.hexmode()`, relies on the function `base::sprintf(fmt = '%x', .)` (hexadecimal format option).
 
 
 # Appendix

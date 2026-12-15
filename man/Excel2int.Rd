@@ -7,14 +7,11 @@
 Excel2int(x)
 }
 \arguments{
-\item{x}{\link[base]{character} scalar or \link[base]{vector},
-only letters \code{A-Z} and \code{a-z}.}
+\item{x}{\link[base]{character} scalar or \link[base]{vector}, only letters \code{A-Z} and \code{a-z}.}
 }
 \value{
-Function \code{\link[=Excel2int]{Excel2int()}} returns an
-\link[base]{integer} \link[base]{vector}.
+The function \code{\link[=Excel2int]{Excel2int()}} returns an \link[base]{integer} \link[base]{vector}.
 }
 \description{
 Convert Excel-style hexavigesimal (\code{A-Z}) to \link[base]{integer}.
 }
-\keyword{internal}

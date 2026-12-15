@@ -4,17 +4,14 @@
 #' @description
 #' Convert Excel-style hexavigesimal (`A-Z`) to C-style (`0-9; A-P`).
 #' 
-#' @param x \link[base]{character} scalar or \link[base]{vector},
-#' only letters `A-Z` and `a-z`.
+#' @param x \link[base]{character} scalar or \link[base]{vector}, only letters `A-Z` and `a-z`.
 #'  
 #' @returns 
 #' 
-#' Function [Excel2C()] returns a 
-#' \link[base]{character} \link[base]{vector}.
+#' The function [Excel2C()] returns a \link[base]{character} \link[base]{vector}.
 #' 
-#' @keywords internal
 #' @export
-Excel2C <- function(x) {
+Excel2C <- \(x) {
   ret <- rep(NA_character_, time = length(x))
   
   xok <- !is.na(x)

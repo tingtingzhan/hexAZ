@@ -10,10 +10,8 @@ int2Excel(x)
 \item{x}{\link[base]{integer} scalar or \link[base]{vector}}
 }
 \value{
-Function \code{\link[=int2Excel]{int2Excel()}} returns a
-\link[base]{character} \link[base]{vector}.
+The function \code{\link[=int2Excel]{int2Excel()}} returns a \link[base]{character} \link[base]{vector}.
 }
 \description{
 Convert \link[base]{integer} to Excel-style hexavigesimal (\code{A-Z}).
 }
-\keyword{internal}

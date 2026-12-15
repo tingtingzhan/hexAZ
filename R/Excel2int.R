@@ -6,17 +6,14 @@
 #' @description
 #' Convert Excel-style hexavigesimal (`A-Z`) to \link[base]{integer}.
 #' 
-#' @param x \link[base]{character} scalar or \link[base]{vector},
-#' only letters `A-Z` and `a-z`.
+#' @param x \link[base]{character} scalar or \link[base]{vector}, only letters `A-Z` and `a-z`.
 #'  
 #' @returns 
 #' 
-#' Function [Excel2int()] returns an 
-#' \link[base]{integer} \link[base]{vector}.
+#' The function [Excel2int()] returns an \link[base]{integer} \link[base]{vector}.
 #' 
-#' @keywords internal
 #' @export
-Excel2int <- function(x) {
+Excel2int <- \(x) {
   xok <- !is.na(x)
   z <- x |>
     Excel2C() |>

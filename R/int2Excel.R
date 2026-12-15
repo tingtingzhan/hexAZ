@@ -8,12 +8,10 @@
 #'  
 #' @returns 
 #' 
-#' Function [int2Excel()] returns a 
-#' \link[base]{character} \link[base]{vector}.
+#' The function [int2Excel()] returns a \link[base]{character} \link[base]{vector}.
 #' 
-#' @keywords internal
 #' @export
-int2Excel <- function(x) {
+int2Excel <- \(x) {
   xok <- !is.na(x)
   x_ <- x[xok]
   ret <- rep(NA_character_, times = length(x))

@@ -7,14 +7,11 @@
 Excel2C(x)
 }
 \arguments{
-\item{x}{\link[base]{character} scalar or \link[base]{vector},
-only letters \code{A-Z} and \code{a-z}.}
+\item{x}{\link[base]{character} scalar or \link[base]{vector}, only letters \code{A-Z} and \code{a-z}.}
 }
 \value{
-Function \code{\link[=Excel2C]{Excel2C()}} returns a
-\link[base]{character} \link[base]{vector}.
+The function \code{\link[=Excel2C]{Excel2C()}} returns a \link[base]{character} \link[base]{vector}.
 }
 \description{
 Convert Excel-style hexavigesimal (\code{A-Z}) to C-style (\verb{0-9; A-P}).
 }
-\keyword{internal}
